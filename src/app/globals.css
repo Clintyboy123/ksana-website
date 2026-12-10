@@ -452,7 +452,7 @@ h4 {
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
+  animation-name: none; /* drops the browser's cross-fade, keeps the house curve */
   mix-blend-mode: normal; /* not plus-lighter: the new page lies on top of the old */
 }
 html[data-brush="land"]::view-transition-new(root),
