@@ -1,0 +1,12 @@
+{
+  "note": "Print placement per tee. width_cm = visible ink width; top_cm = top of the ink below the front collar seam. Colours are the garment dye, not the ink.",
+  "products": [
+    { "slug": "hunter-gatherer",          "art": "assets/artwork/hunter-gatherer-white.png",     "color": "#161514", "width_cm": 30, "top_cm": 7 },
+    { "slug": "khoi-culture",             "art": "assets/artwork/khoi-culture.png",              "color": "#F3F0EA", "width_cm": 19, "top_cm": 7 },
+    { "slug": "khoe-khoen",               "art": "assets/artwork/khoe-khoen-white.png",          "color": "#57523C", "width_cm": 24, "top_cm": 7 },
+    { "slug": "family-at-dusk",           "art": "assets/artwork/family-at-dusk.png",            "color": "#F3F0EA", "width_cm": 28, "top_cm": 8 },
+    { "slug": "hunter-gatherer-sunrise",  "art": "assets/artwork/hunter-gatherer-sunrise.png",   "color": "#161514", "width_cm": 21, "top_cm": 6 },
+    { "slug": "rooted-in-history",        "art": "assets/artwork/rooted-in-history.png",         "color": "#F3F0EA", "width_cm": 23, "top_cm": 7 },
+    { "slug": "khoi-culture-earth-brush", "art": "assets/artwork/khoi-culture-brush-earth.png",  "color": "#161514", "width_cm": 30, "top_cm": 10 }
+  ]
+}

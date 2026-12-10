@@ -1,0 +1,8 @@
+[
+ {"garment": "hoodie", "art": "hoodie-1", "tone": "dark", "hex": "#46483e"},
+ {"garment": "tee", "art": "tee-1", "tone": "light", "hex": "#f4f2ee"},
+ {"garment": "sweater", "art": "sweater-1", "tone": "light", "hex": "#c1cacc"},
+ {"garment": "tee", "art": "tee-4", "tone": "dark", "hex": "#262523"},
+ {"garment": "tee", "art": "tee-2", "tone": "light", "hex": "#f4f2ee"},
+ {"garment": "tee", "art": "tee-3", "tone": "light", "hex": "#d2c6be"}
+]
