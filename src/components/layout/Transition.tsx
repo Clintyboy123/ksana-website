@@ -58,16 +58,26 @@ export function Transition() {
   const busy = useRef(false);
   const first = useRef(true);
 
-  // Load the brush sprites once the page has settled (about 50 KB each).
+  // Once the page has settled: load the brush sprites (about 50 KB each) and prefetch every
+  // internal page, so a page change never waits on the network while the old page is frozen
+  // (phone menu links are hidden, so Next wouldn't prefetch them on its own).
   useEffect(() => {
-    const load = () => Object.values(SPRITE).forEach(loadSprite);
+    const load = () => {
+      Object.values(SPRITE).forEach(loadSprite);
+      const pages = new Set<string>();
+      document.querySelectorAll<HTMLAnchorElement>("a[href^='/']").forEach((a) => {
+        const u = new URL(a.href, window.location.href);
+        if (u.origin === window.location.origin && !a.hasAttribute("download")) pages.add(u.pathname);
+      });
+      pages.forEach((p) => router.prefetch(p));
+    };
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(load, { timeout: 3000 });
       return () => window.cancelIdleCallback(id);
     }
     const t = setTimeout(load, 1500);
     return () => clearTimeout(t);
-  }, []);
+  }, [router]);
 
   // After each route change: let the view transition take its picture of the new page.
   useEffect(() => {
