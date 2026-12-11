@@ -1,0 +1,6 @@
+:HL["/ksana-website/_next/static/chunks/3jrc-n2non27b.css","style"]
+:HL["/ksana-website/_next/static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ksana-website/_next/static/media/Bolognaise-s.p.3sfh781yb-kqq.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"shop","h":64,"c":"$Q2"}]]
+0:{"b":"Wfe7drGKemS3tgj8yFReP","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

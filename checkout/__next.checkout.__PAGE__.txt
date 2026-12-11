@@ -1,0 +1,30 @@
+2:"$Sreact.fragment"
+3:"/ksana-website/_next/static/chunks/3qfy96eoyh-ek.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/ksana-website/_next/static/chunks/07jv1ihkzr6na.js"
+b:"/ksana-website/_next/static/chunks/3rsgnnd4gdzwr.js"
+c:"/ksana-website/_next/static/chunks/2ba0ana7m_9sw.js"
+d:"/ksana-website/_next/static/chunks/0f60n_-0eyqs3.js"
+e:I[20240,["$a","$b","$c","$d"],"CheckoutView"]
+f:I[97367,["$3"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3"],"$15"]
+17:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"min-h-svh pb-[var(--section)] pt-[calc(var(--nav-h)+var(--block))]","children":[["$","div",null,{"className":"shell pb-[var(--block)]","children":["$","h1",null,{"className":"split split-write t-display text-center md:text-left","data-split":"write","children":[["$","span","sr",{"className":"sr-only","children":"Checkout"}],[["$","span","0",{"aria-hidden":"true","children":[["$","span",null,{"className":"w","children":["$","span",null,{"children":"Checkout"}]}],""]}]]]}]}],["$","$Le",null,{}]]}],[["$","script","script-0",{"src":"/ksana-website/_next/static/chunks/0f60n_-0eyqs3.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$8"}}]]
+1:[["children",{"s":"checkout","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Checkout | K-SANA"}],["$","meta","1",{"name":"description","content":"Send your K-SANA order."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"canonical","href":"https://ksana.co.za/"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"property":"og:title","content":"K-SANA: Rooted in history, elevated in style."}],["$","meta","6",{"property":"og:description","content":"K-SANA is contemporary apparel from the Eastern Cape, inspired by Khoi-San heritage. Original illustration, printed on cotton, made to be worn."}],["$","meta","7",{"property":"og:site_name","content":"K-SANA"}],["$","meta","8",{"property":"og:locale","content":"en_ZA"}],["$","meta","9",{"property":"og:image","content":"https://ksana.co.za/ksana-website/opengraph-image.jpg?opengraph-image.1-0deioo8r1ub.jpg"}],["$","meta","10",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Four people wearing four K-SANA T-shirt designs"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"K-SANA: Rooted in history, elevated in style."}],["$","meta","17",{"name":"twitter:description","content":"K-SANA is contemporary apparel from the Eastern Cape, inspired by Khoi-San heritage. Original illustration, printed on cotton, made to be worn."}],["$","meta","18",{"name":"twitter:image","content":"https://ksana.co.za/ksana-website/opengraph-image.jpg?opengraph-image.1-0deioo8r1ub.jpg"}],["$","meta","19",{"name":"twitter:image:alt","content":"Four people wearing four K-SANA T-shirt designs"}],["$","meta","20",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","21",{"name":"twitter:image:width","content":"1200"}],["$","meta","22",{"name":"twitter:image:height","content":"630"}],["$","link","23",{"rel":"icon","href":"/ksana-website/icon.png?icon.3ssdv_j5ozm3d.png","sizes":"512x512","type":"image/png"}],["$","link","24",{"rel":"apple-touch-icon","href":"/ksana-website/apple-icon.png?apple-icon.195m9j5b4_3cd.png","sizes":"180x180","type":"image/png"}],["$","$L17","25",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$8"}},"a":"$@19","u":"$@1a","b":"Wfe7drGKemS3tgj8yFReP"}
+11:null
+1a:true
+8:300
+8:C
+19:0
+6:"$undefined"
+18:"$undefined"
+12:"$undefined"
