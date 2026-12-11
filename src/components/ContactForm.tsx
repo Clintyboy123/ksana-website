@@ -40,7 +40,7 @@ function Form({ initial }: { initial: Values }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "drafted" | "failed">("idle");
 
-  const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setV((s) => ({ ...s, [k]: e.target.value }));
     setErrors((er) => ({ ...er, [k]: "" }));
   };
@@ -52,7 +52,8 @@ function Form({ initial }: { initial: Values }) {
     e.preventDefault();
     const er: Record<string, string> = {};
     if (v.name.trim().length < 2) er.name = "Please give your name.";
-    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) er.email = "That email address does not look right.";
+    if (!v.email.trim()) er.email = "Add your email so we can reply.";
+    else if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) er.email = "That email address does not look right.";
     if (v.message.trim().length < 10) er.message = "Tell us a little more, a sentence or two.";
     setErrors(er);
     const first = Object.keys(er)[0];
@@ -81,55 +82,57 @@ function Form({ initial }: { initial: Values }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid grid-cols-2 gap-4 text-left">
+    <form onSubmit={submit} noValidate className="form-stack grid grid-cols-2 text-left">
       <div className="col-span-2 sm:col-span-1">
         <label className="label" htmlFor="c-name">
           Your name
         </label>
-        <input id="c-name" className="field" autoComplete="name" value={v.name} onChange={set("name")} aria-invalid={!!errors.name} />
-        {errors.name && <p className="t-small mt-1.5 font-semibold text-earth-deep">{errors.name}</p>}
+        <input id="c-name" className="field" autoComplete="name" placeholder="First and last name" value={v.name} onChange={set("name")} aria-invalid={!!errors.name} />
+        {errors.name && <p className="t-small mt-2 font-semibold text-earth-deep">{errors.name}</p>}
       </div>
       <div className="col-span-2 sm:col-span-1">
         <label className="label" htmlFor="c-email">
           Email
         </label>
-        <input id="c-email" className="field" type="email" inputMode="email" autoComplete="email" value={v.email} onChange={set("email")} aria-invalid={!!errors.email} />
-        {errors.email && <p className="t-small mt-1.5 font-semibold text-earth-deep">{errors.email}</p>}
+        <input id="c-email" className="field" type="email" placeholder="you@example.com" inputMode="email" autoComplete="email" value={v.email} onChange={set("email")} aria-invalid={!!errors.email} />
+        {errors.email && <p className="t-small mt-2 font-semibold text-earth-deep">{errors.email}</p>}
       </div>
-      <div className="col-span-2">
-        <label className="label" htmlFor="c-topic">
-          What is it about?
-        </label>
-        <select id="c-topic" className="field" value={v.topic} onChange={set("topic")}>
+      {/* Topic: pills to tap instead of a dropdown (Clint 2026-12-11, "more modern"). */}
+      <fieldset className="col-span-2">
+        <legend className="label mb-3">What is it about?</legend>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {topics.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.label}
-            </option>
+            <label key={t.id} className="relative">
+              <input type="radio" name="topic" value={t.id} checked={v.topic === t.id} onChange={set("topic")} className="peer sr-only" />
+              <span className="chip">{t.label}</span>
+            </label>
           ))}
-        </select>
-      </div>
+        </div>
+      </fieldset>
       <div className="col-span-2">
         <label className="label" htmlFor="c-message">
           Message
         </label>
-        <textarea id="c-message" className="field" rows={6} value={v.message} onChange={set("message")} aria-invalid={!!errors.message} />
-        {errors.message && <p className="t-small mt-1.5 font-semibold text-earth-deep">{errors.message}</p>}
+        <textarea id="c-message" className="field" rows={4} placeholder="Tell us what you have in mind" value={v.message} onChange={set("message")} aria-invalid={!!errors.message} />
+        {errors.message && <p className="t-small mt-2 font-semibold text-earth-deep">{errors.message}</p>}
       </div>
-      <div className="col-span-2 mt-2 flex flex-col items-center gap-4 sm:flex-row">
+      <div className="col-span-2 flex flex-col items-center gap-5 sm:flex-row sm:gap-8">
         <button type="submit" className="btn w-full sm:w-auto" disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : "Send message"}
           <span className="arrow" aria-hidden="true">
             →
           </span>
         </button>
-        <a className="link" href={whatsappLink(v.message.trim() || undefined)} target="_blank" rel="noreferrer">
+        <a className="link font-normal" href={whatsappLink(v.message.trim() || undefined)} target="_blank" rel="noreferrer">
           Or message us on WhatsApp
         </a>
       </div>
-      <p className="t-small col-span-2 min-h-6 text-center font-semibold sm:text-left" role="status">
-        {state === "drafted" && `Your email app should have opened with the message ready. Press send there to reach us. If nothing opened, write to ${site.email}.`}
-        {state === "failed" && `That did not go through. Please email ${site.email} or use WhatsApp instead.`}
-      </p>
+      {(state === "drafted" || state === "failed") && (
+        <p className="t-small col-span-2 -mt-[var(--stack-2)] text-center font-semibold sm:text-left" role="status">
+          {state === "drafted" && `Your email app should have opened with the message ready. Press send there to reach us. If nothing opened, write to ${site.email}.`}
+          {state === "failed" && `That did not go through. Please email ${site.email} or use WhatsApp instead.`}
+        </p>
+      )}
     </form>
   );
 }

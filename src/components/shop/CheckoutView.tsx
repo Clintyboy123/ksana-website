@@ -159,7 +159,7 @@ function Checkout({ initial }: { initial: Draft }) {
       <div className="col-span-12 space-y-[var(--block)] md:col-span-7">
         <fieldset>
           <legend className="font-display text-[1.75rem] leading-tight tracking-[-0.02em]">Your details</legend>
-          <div className="mt-[var(--stack-2)] grid grid-cols-2 gap-4">
+          <div className="form-stack mt-[var(--stack-2)] grid grid-cols-2">
             {F({ k: "name", label: "Full name", auto: "name" })}
             {F({ k: "email", label: "Email", type: "email", auto: "email", half: true, mode: "email" })}
             {F({ k: "phone", label: "Phone or WhatsApp", type: "tel", auto: "tel", half: true, mode: "tel" })}
@@ -170,7 +170,7 @@ function Checkout({ initial }: { initial: Draft }) {
           <legend className="font-display text-[1.75rem] leading-tight tracking-[-0.02em]">Delivery</legend>
           <div className="mt-[var(--stack-2)] space-y-2">
             {deliveryOptions.map((o) => (
-              <label key={o.id} className={cn("flex cursor-pointer items-center justify-between gap-4 p-4 transition-colors duration-600", deliveryId === o.id ? "bg-ink text-paper" : "bg-paper hover:bg-sand")}>
+              <label key={o.id} data-on={deliveryId === o.id || undefined} className="choice flex cursor-pointer items-center justify-between gap-4 p-4">
                 <span className="flex items-center gap-4">
                   <input type="radio" name="delivery" value={o.id} checked={deliveryId === o.id} onChange={() => setDeliveryId(o.id)} className="h-5 w-5 accent-[var(--color-earth)]" />
                   <span>
@@ -183,7 +183,7 @@ function Checkout({ initial }: { initial: Draft }) {
             ))}
           </div>
           {delivery.needsAddress && (
-            <div className="mt-[var(--stack-2)] grid grid-cols-2 gap-4">
+            <div className="form-stack mt-8 grid grid-cols-2">
               {F({ k: "address1", label: "Street address", auto: "address-line1" })}
               {F({ k: "suburb", label: "Suburb", auto: "address-level3", half: true })}
               {F({ k: "city", label: "Town or city", auto: "address-level2", half: true })}
@@ -200,7 +200,7 @@ function Checkout({ initial }: { initial: Draft }) {
               {F({ k: "postcode", label: "Postal code", auto: "postal-code", half: true, mode: "numeric" })}
             </div>
           )}
-          <div className="mt-4">
+          <div className="mt-8">
             <label className="label" htmlFor="f-note">
               Anything we should know? (optional)
             </label>
@@ -209,7 +209,7 @@ function Checkout({ initial }: { initial: Draft }) {
         </fieldset>
       </div>
 
-      <aside className="top-[calc(var(--nav-h)+1rem)] col-span-12 bg-ink p-6 text-stone md:sticky md:col-span-4 md:col-start-9 md:p-8 tex-light" aria-label="Order summary">
+      <aside className="on-dark top-[calc(var(--nav-h)+1rem)] col-span-12 bg-ink p-6 text-stone md:sticky md:col-span-4 md:col-start-9 md:p-8 tex-light" aria-label="Order summary">
         <h2 className="font-display text-[1.75rem] leading-tight tracking-[-0.02em]">Your order</h2>
         <ul className="mt-[var(--stack-2)] space-y-2">
           {rows.map((r) => (

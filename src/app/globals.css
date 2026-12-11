@@ -105,6 +105,10 @@ body {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+/* Form fields show focus with their drawn 2px ink underline instead of a box (see .field). */
+.field:focus-visible {
+  outline: none;
+}
 img,
 svg,
 canvas {
@@ -594,36 +598,107 @@ html[data-brush="fade"]::view-transition-new(root) {
   }
 }
 
-/* Form fields */
+/* Form fields (modernised 2026-12-11, Clint: "looks old and outdated"): no filled boxes, no
+   panel. Each field is a hairline; on focus an ink line draws across it left to right (0.9 s,
+   house curve). Labels are small tracked capitals. Shared by the contact form and checkout. */
 .field {
   display: block;
   width: 100%;
-  min-height: 3.25rem;
-  padding: 0.85rem 1rem;
-  background: var(--color-paper);
+  min-height: 3rem;
+  padding: 0.625rem 0;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat left bottom / 0% 2px;
   color: var(--color-ink);
   border: 0;
   border-radius: 0;
-  box-shadow: inset 0 -2px 0 var(--color-clay); /* taste-skill-ignore: form field underline, not a shadow */
+  box-shadow: inset 0 -1px 0 #8a8782; /* taste-skill-ignore: form field hairline, not a shadow; 3.5:1 on the page so an empty field still reads */
   font: inherit;
-  transition: box-shadow 0.6s var(--ease-rise);
+  font-size: 1.0625rem;
+  transition: background-size 0.9s var(--ease-rise), box-shadow 0.6s var(--ease-rise);
 }
-.field:focus {
+.field::placeholder {
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+.field:hover {
+  box-shadow: inset 0 -1px 0 var(--color-ink); /* taste-skill-ignore: form field hairline */
+}
+.field:focus,
+.field:focus-visible {
   outline: none;
-  box-shadow: inset 0 -2px 0 var(--color-ink); /* taste-skill-ignore: form field underline */
+  background-size: 100% 2px;
 }
 .field[aria-invalid="true"] {
-  box-shadow: inset 0 -2px 0 var(--color-earth); /* taste-skill-ignore: form field error underline */
+  box-shadow: inset 0 -2px 0 var(--color-earth-deep); /* taste-skill-ignore: form field error line */
+}
+select.field {
+  appearance: none;
+  padding-right: 2rem;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) no-repeat left bottom / 0% 2px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151413' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right center / 1.1rem;
+  cursor: pointer;
+}
+select.field:focus {
+  background-size: 100% 2px, 1.1rem;
 }
 textarea.field {
-  min-height: 9rem;
-  resize: vertical;
+  min-height: 7.5rem;
+  resize: none;
+  field-sizing: content; /* grows with the message */
+  max-height: 24rem;
 }
 .label {
   display: block;
-  font-size: var(--t-small);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
   margin-bottom: 0.5rem;
+}
+/* One rhythm for every form (contact, checkout): label → field 8 px, field → next label 32 px. */
+.form-stack {
+  row-gap: 2rem;
+  column-gap: 2rem;
+}
+/* Topic choices on the contact form: pills, one picked (ink), 0.6 s on the house curve. */
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--color-clay); /* taste-skill-ignore: pill outline */
+  font-size: var(--t-body);
+  cursor: pointer;
+  transition: background-color 0.6s var(--ease-rise), color 0.6s var(--ease-rise), box-shadow 0.6s var(--ease-rise);
+}
+.chip:hover {
+  box-shadow: inset 0 0 0 1px var(--color-ink); /* taste-skill-ignore: pill outline */
+}
+input:checked + .chip {
+  background: var(--color-ink);
+  color: var(--color-stone);
+  box-shadow: inset 0 0 0 1px var(--color-ink); /* taste-skill-ignore: pill outline */
+}
+.choice {
+  box-shadow: inset 0 0 0 1px #8a8782; /* taste-skill-ignore: choice outline */
+  transition: background-color 0.6s var(--ease-rise), color 0.6s var(--ease-rise), box-shadow 0.6s var(--ease-rise);
+}
+.choice:hover {
+  box-shadow: inset 0 0 0 1px var(--color-ink); /* taste-skill-ignore: choice outline */
+}
+.choice[data-on] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-ink); /* taste-skill-ignore: choice outline */
+}
+input:focus-visible + .chip {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 }

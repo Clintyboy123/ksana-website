@@ -57,7 +57,8 @@ export default function Contact() {
           </div>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7 md:pt-[1.2vw]" data-reveal>
-          <div data-r className="bg-sand p-6 md:p-10">
+          {/* No panel (Clint 2026-12-11): the form sits straight on the page. */}
+          <div data-r>
             <ContactForm />
           </div>
         </div>
