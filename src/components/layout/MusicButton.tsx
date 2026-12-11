@@ -5,9 +5,12 @@
  *   Desktop: the pill opens on hover or keyboard focus.
  *   Touch: the first tap plays and opens the pill; it tucks away after a few seconds so it
  *   never sits over the page; tap to bring it back, tap again to pause.
- * Off until pressed (nothing plays by itself). Play, pause and skip are faded, never cut.
- * Volume and on/off are remembered; the music carries on across pages (the dock lives in
- * the layout). Files: public/music/*.mp3 (128k, loudness matched; sources in assets/music).
+ * Starts by itself when the site loads (Clint 2026-12-11). Browsers hold sound back until the
+ * visitor has interacted, so if the first try is blocked it starts on the first click, tap
+ * or key anywhere (outside the dock, which has its own button). Pausing holds for the rest
+ * of the visit (sessionStorage); the next visit starts the music again. Data Saver: no
+ * autoplay. Play, pause and skip are faded, never cut. Volume is remembered; the music
+ * carries on across pages (the dock lives in the layout). Files: public/music/*.mp3 (128k, loudness matched; sources in assets/music).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -21,18 +24,19 @@ const KEY = "ksana:music";
 const VOL_KEY = "ksana:music-volume";
 const TUCK_MS = 3500;
 
-const store = (k: string, v: string) => {
+const store = (k: string, v: string, s: Storage | undefined = globalThis.localStorage) => {
   try {
-    localStorage.setItem(k, v);
+    s?.setItem(k, v);
   } catch {}
 };
-const read = (k: string) => {
+const read = (k: string, s: Storage | undefined = globalThis.localStorage) => {
   try {
-    return localStorage.getItem(k);
+    return s?.getItem(k) ?? null;
   } catch {
     return null;
   }
 };
+const session = () => (typeof window === "undefined" ? undefined : window.sessionStorage);
 
 export function MusicButton() {
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -106,15 +110,17 @@ export function MusicButton() {
       await a.play();
       ramp(level(), 1200);
       setOn(true);
-      store(KEY, "on");
+      store(KEY, "on", session());
+      return true;
     } catch {
       setOn(false); // blocked until the visitor interacts: the dock stays ready
+      return false;
     }
   };
 
   const pause = () => {
     setOn(false);
-    store(KEY, "off");
+    store(KEY, "off", session());
     ramp(0, 800, () => audio.current?.pause());
   };
 
@@ -169,17 +175,26 @@ export function MusicButton() {
     }
   };
 
-  // Restore the volume, and resume on a later visit if the visitor left music on
-  // (browsers may still ask for a tap first).
+  // Restore the volume and start the music, unless the visitor paused it earlier in this
+  // visit or is on Data Saver. If the browser blocks sound, the first interaction starts it.
   useEffect(() => {
     const saved = parseFloat(read(VOL_KEY) ?? "");
-    const wanted = read(KEY) === "on";
-    const t = window.setTimeout(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const wanted = read(KEY, session()) !== "off" && !saveData;
+    const EVENTS = ["pointerup", "touchend", "keydown"] as const;
+    const disarm = () => EVENTS.forEach((ev) => document.removeEventListener(ev, onFirst, true));
+    function onFirst(e: Event) {
+      if (dock.current?.contains(e.target as Node)) return disarm(); // the dock's own button decides
+      if (e instanceof KeyboardEvent && (e.key === "Escape" || e.metaKey || e.ctrlKey || e.altKey)) return;
+      disarm();
+      if (read(KEY, session()) !== "off") void play();
+    }
+    const t = window.setTimeout(async () => {
       if (!Number.isNaN(saved)) {
         vol.current = Math.min(1, Math.max(0, saved));
         setVolume(vol.current);
       }
-      if (wanted) void play();
+      if (wanted && !(await play())) EVENTS.forEach((ev) => document.addEventListener(ev, onFirst, true));
     }, 0);
     // Touch: a tap anywhere else tucks the pill away.
     const away = (e: PointerEvent) => {
@@ -188,6 +203,7 @@ export function MusicButton() {
     document.addEventListener("pointerdown", away);
     return () => {
       window.clearTimeout(t);
+      disarm();
       window.clearTimeout(tuck.current);
       document.removeEventListener("pointerdown", away);
       cancelAnimationFrame(fade.current);
@@ -201,20 +217,13 @@ export function MusicButton() {
   const ui = (
     <div ref={dock} data-inline={slot ? "" : undefined} className="music-dock" data-open={open || undefined} data-on={on || undefined} role="group" aria-label="Music">
       <button type="button" onClick={onCircle} aria-pressed={on} aria-label={on ? "Pause music" : "Play music"} title={on ? "Pause music" : "Play music"} className="music-btn">
-        {on ? (
-          <span className="music-btn__bars" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 18V5.5l11-2V16" />
-            <circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none" />
-            <circle cx="17.5" cy="16" r="2.5" fill="currentColor" stroke="none" />
-          </svg>
-        )}
+        {/* Always the music note (Clint 2026-12-11); paused adds a slash. */}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 18V5.5l11-2V16" />
+          <circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="17.5" cy="16" r="2.5" fill="currentColor" stroke="none" />
+          {!on && <path className="music-btn__slash" d="M3.5 3.5l17 17" />}
+        </svg>
       </button>
 
       <div className="music-more">
