@@ -10,6 +10,7 @@
  * Reduced motion: one still frame. Paused when off screen or the tab is hidden.
  */
 import { useEffect, useRef } from "react";
+import { asset } from "@/lib/base";
 
 const LOOP = 20;
 const INK = "#151413";
@@ -168,7 +169,7 @@ export function HeroDots() {
     };
 
     resize();
-    loadTile("/hero/khoe-art.webp")
+    loadTile(asset("/hero/khoe-art.webp"))
       .then((tile) => {
         art = tile;
         layout();

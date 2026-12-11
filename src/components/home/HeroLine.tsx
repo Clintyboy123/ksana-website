@@ -6,6 +6,7 @@
  * lines go without touching) from tools/hero_line.py.
  */
 import data from "@/content/hero-line.json";
+import { asset } from "@/lib/base";
 
 const [vx, vy, vw, vh] = data.viewBox;
 const em = data.upm; // font units per em
@@ -28,7 +29,7 @@ export function HeroLine({ className = "" }: { className?: string }) {
           <feDisplacementMap in="SourceGraphic" in2="n" scale="50" xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <pattern id="hl-grain" patternUnits="userSpaceOnUse" width={GRAIN} height={GRAIN}>
-          <image href="/texture/brush-grain.webp" width={GRAIN} height={GRAIN} preserveAspectRatio="none" />
+          <image href={asset("/texture/brush-grain.webp")} width={GRAIN} height={GRAIN} preserveAspectRatio="none" />
         </pattern>
         <mask id="hl-tex" maskUnits="userSpaceOnUse" x={vx} y={vy} width={vw} height={vh}>
           <rect x={vx} y={vy} width={vw} height={vh} fill="url(#hl-grain)" />

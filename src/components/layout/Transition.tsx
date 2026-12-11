@@ -17,6 +17,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { prefersReducedMotion } from "@/lib/gsap";
+import { asset, stripBase } from "@/lib/base";
 
 declare global {
   interface Window {
@@ -29,7 +30,7 @@ const announce = () => {
   window.dispatchEvent(new Event("ksana:revealed"));
 };
 
-const SPRITE = { land: "/texture/brush-reveal-land.webp", port: "/texture/brush-reveal-port.webp" } as const;
+const SPRITE = { land: asset("/texture/brush-reveal-land.webp"), port: asset("/texture/brush-reveal-port.webp") } as const;
 /** Screens narrower than this (width / height) get the portrait strokes. */
 const PORTRAIT = 0.85;
 
@@ -67,7 +68,7 @@ export function Transition() {
       const pages = new Set<string>();
       document.querySelectorAll<HTMLAnchorElement>("a[href^='/']").forEach((a) => {
         const u = new URL(a.href, window.location.href);
-        if (u.origin === window.location.origin && !a.hasAttribute("download")) pages.add(u.pathname);
+        if (u.origin === window.location.origin && !a.hasAttribute("download")) pages.add(stripBase(u.pathname));
       });
       pages.forEach((p) => router.prefetch(p));
     };
@@ -115,7 +116,7 @@ export function Transition() {
       const ready = await within(loadSprite(SPRITE[shape]), 400, false);
       root.dataset.brush = ready ? shape : "fade";
       window.__ksanaRevealed = false;
-      const href = url.pathname + url.search + url.hash;
+      const href = stripBase(url.pathname) + url.search + url.hash;
       const t = document.startViewTransition(
         () =>
           new Promise<void>((resolve) => {

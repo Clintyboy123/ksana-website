@@ -11,10 +11,11 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { asset } from "@/lib/base";
 
 const TRACKS = [
-  { src: "/music/lofi-chill-vibe.mp3", title: "Lofi Chill Vibe" },
-  { src: "/music/lofi-hip-hop-chill.mp3", title: "Lofi Hip-Hop Chill" },
+  { src: asset("/music/lofi-chill-vibe.mp3"), title: "Lofi Chill Vibe" },
+  { src: asset("/music/lofi-hip-hop-chill.mp3"), title: "Lofi Hip-Hop Chill" },
 ];
 const KEY = "ksana:music";
 const VOL_KEY = "ksana:music-volume";

@@ -7,6 +7,8 @@ import sizes from "./image-sizes.json";
  */
 const nextConfig: NextConfig = {
   output: "export",
+  // GitHub Pages preview lives under /ksana-website; the real site sits at the domain root.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   trailingSlash: true, // /shop → /shop/index.html, served without rewrite rules
   turbopack: {
     rules: {

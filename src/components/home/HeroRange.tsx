@@ -26,6 +26,7 @@ import { cart } from "@/lib/cart";
 import { cn, zar } from "@/lib/format";
 import { gsap, prefersReducedMotion, setupGsap } from "@/lib/gsap";
 import "./hero-range.css";
+import { asset } from "@/lib/base";
 
 const N = range.length;
 const wrap = (d: number) => ((((d + N / 2) % N) + N) % N) - N / 2; // signed distance on the loop
@@ -62,7 +63,7 @@ function onRing(d: number) {
 function Garment({ piece, hex }: { piece: Piece; hex: string }) {
   const g = garmentSize(piece);
   const tone = toneFor(piece, hex);
-  const shade = `/hero/range/${piece.garment}-shade.webp`;
+  const shade = asset(`/hero/range/${piece.garment}-shade.webp`);
   // Both print versions are drawn (when the piece has a dark one) so a colour change crossfades.
   const tones = toneFor(piece, "#000000") === "dark" ? (["light", "dark"] as const) : (["light"] as const);
   return (
@@ -77,7 +78,7 @@ function Garment({ piece, hex }: { piece: Piece; hex: string }) {
           <img
             key={t}
             className="rh-g-art"
-            src={`/hero/range/${piece.art}-${t}.webp`}
+            src={asset(`/hero/range/${piece.art}-${t}.webp`)}
             alt=""
             draggable={false}
             style={{ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, opacity: t === tone ? 1 : 0 }}
@@ -327,7 +328,7 @@ export function HeroRange() {
     if (!res.ok) return setAdded(res.reason);
     setAdded("Added to cart");
     const from = stage.current?.querySelector<HTMLElement>(".rh-item.is-open .rh-g");
-    const bag = document.querySelector<HTMLElement>('[data-site-header] a[href="/cart/"]');
+    const bag = document.querySelector<HTMLElement>('[data-site-header] a[href$="/cart/"]');
     if (!from || !bag || prefersReducedMotion()) return;
     const a = from.getBoundingClientRect();
     const b = bag.getBoundingClientRect();
