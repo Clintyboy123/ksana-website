@@ -5,7 +5,8 @@ import { nw, zar } from "@/lib/format";
 
 /**
  * A piece shown through its photographs: the cover photo, and on hover the next
- * photograph of it being worn comes up from below.
+ * photograph of it being worn comes up from below. No entrance animation: the cards
+ * stand still from the start (Clint, 2026-12-11); hover stays.
  */
 export function ProductTile({ product: p, sizes, priority = false, tall = false }: { product: Product; sizes: string; priority?: boolean; tall?: boolean }) {
   const main = p.images[0];
@@ -13,7 +14,7 @@ export function ProductTile({ product: p, sizes, priority = false, tall = false 
   const stock = stockLabel(p);
   return (
     <Link href={`/shop/${p.slug}/`} className="group block">
-      <div className={`card relative overflow-hidden ${tall ? "aspect-[4/5] md:aspect-[5/6]" : "aspect-[4/5]"}`} style={{ backgroundColor: p.field }} data-img-reveal>
+      <div className={`card relative overflow-hidden ${tall ? "aspect-[4/5] md:aspect-[5/6]" : "aspect-[4/5]"}`} style={{ backgroundColor: p.field }}>
         <Pic
           src={main.src}
           alt="" // the link is named by its visible text (name, price, line); the photo is decoration here
