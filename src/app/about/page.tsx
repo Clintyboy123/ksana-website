@@ -79,7 +79,9 @@ export default function About() {
       {/* Opening: the line, the statement, then the facts. */}
       <section className="pb-[var(--section)] pt-[calc(var(--nav-h)+var(--block))] text-center" aria-labelledby="about-h">
         <div className="shell flex flex-col items-center">
-          <Split as="h1" mode="blur" id="about-h" className="brush t-display" text="A heritage you can wear." />
+          {/* Phones wrap it to two lines; the script sits small in its line box, so 1.12 read as two
+              separate lines (Clint 2026-12-11). 0.85 keeps it one phrase; one line from md up. */}
+          <Split as="h1" mode="blur" id="about-h" className="brush t-display max-md:leading-[0.85]" text="A heritage you can wear." />
           <Split as="p" mode="blur" className={`${LINE} mt-[var(--block)] ${COL}`} text="K-SANA is contemporary apparel inspired by the Khoi-San: their stories, their art and their way of living with the land." />
           <dl className="mt-[var(--block)] grid w-full max-w-[48rem] grid-cols-1 gap-y-[var(--stack-3)] lg:grid-cols-3 lg:gap-x-[var(--gap)]">
             {facts.map((f) => (
