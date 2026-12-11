@@ -1014,157 +1014,58 @@ footer .frame img {
   pointer-events: auto;
 }
 
-/* ---------- Gallery wall: columns that scroll forever (GalleryWall.tsx) -------------
-   Tiles 3:4 with the card radius; columns alternate direction; each track holds its cells
-   twice plus one trailing gap, so -50% is exactly one set and the loop has no seam. The
-   wall fades out at the top and bottom so tiles slide in and out rather than being cut. */
-.gw {
-  --gw-gap: clamp(0.5rem, 0.9vw, 0.8125rem);
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+/* ---------- Gallery: image cards (GalleryGrid.tsx, Clint 2026-12-11) ----------------
+   One grid of photo cards: portrait cards 4:5, landscape shots two cards wide at the same
+   height. Rows are sized from the card width (container units), so every card in a row
+   lines up exactly. Dense flow closes the holes. 4 columns on desktop, 3 on tablets, 2 on phones. */
+.gg-wrap {
+  container-type: inline-size;
 }
-.gw-cols {
+.gg {
+  --gg-gap: 1rem; /* one gutter at every size, on the 8-pt scale */
+  --gg-cols: 2;
   display: grid;
-  gap: var(--gw-gap);
-  height: 100%;
-  align-items: start;
-}
-.gw-cols--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.gw-cols--3 {
-  display: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--gg-cols), minmax(0, 1fr));
+  grid-auto-rows: calc((100cqw - (var(--gg-cols) - 1) * var(--gg-gap)) / var(--gg-cols) * 1.25);
+  grid-auto-flow: row dense;
+  gap: var(--gg-gap);
+  list-style: none;
 }
 @media (min-width: 768px) {
-  .gw-cols--2 {
-    display: none;
-  }
-  .gw-cols--3 {
-    display: grid;
+  .gg {
+    --gg-cols: 3;
   }
 }
-.gw-col {
-  min-width: 0;
-}
-.gw-track {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gw-gap);
-  padding-bottom: var(--gw-gap);
-  animation: gw-up linear infinite;
-  will-change: transform;
-}
-.gw-track--down {
-  animation-name: gw-down;
-}
-@keyframes gw-up {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -50%, 0); }
-}
-@keyframes gw-down {
-  from { transform: translate3d(0, -50%, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-.gw:focus-within .gw-track,
-.gw[data-paused] .gw-track,
-.gw[data-held] .gw-track,
-.gw[data-offscreen] .gw-track {
-  animation-play-state: paused;
-}
-.gw-pause {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 1rem;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 999px;
-  background: var(--color-ink);
-  color: #fff;
-  cursor: pointer;
-  box-shadow: 0 10px 30px -14px rgb(21 20 19 / 0.6);
-  transition: transform 0.6s var(--ease-rise);
-}
-.gw-pause:hover {
-  transform: scale(1.08);
-}
-.gw-pause svg {
-  width: 1rem;
-  height: 1rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .gw-pause {
-    display: none;
+@media (min-width: 1024px) {
+  .gg {
+    --gg-cols: 4;
   }
 }
-.gw-tile {
+.gg-item--wide {
+  grid-column: span 2;
+}
+.gg-card {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   border-radius: var(--radius-card);
   overflow: hidden;
   isolation: isolate;
-}
-.gw-photo {
   cursor: zoom-in;
   background: var(--color-sand);
 }
-.gw-photo img {
+.gg-card img {
   transition: transform 1.2s var(--ease-rise);
 }
-.gw-photo:hover img,
-.gw-photo:focus-visible img {
+/* Hover zoom (Clint 2026-12-03): ×1.08 over 1.2 s, after the blur-in reveal has cleared. */
+.gg-card:hover img,
+.gg-card:focus-visible img {
   transform: scale(1.08);
 }
-.gw-photo:focus-visible {
+.gg-card:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
-}
-.gw-cap {
-  position: absolute;
-  left: 0.625rem;
-  bottom: 0.625rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: rgb(21 20 19 / 0.78);
-  color: #fff;
-  font-size: var(--t-small);
-  font-weight: 500;
-  opacity: 0;
-  transform: translateY(0.4rem);
-  transition: opacity 0.6s var(--ease-rise), transform 0.6s var(--ease-rise);
-}
-.gw-photo:hover .gw-cap,
-.gw-photo:focus-visible .gw-cap {
-  opacity: 1;
-  transform: none;
-}
-.gw-solid--ink {
-  background: var(--color-ink);
-}
-.gw-solid--sand {
-  background: var(--color-sand);
-}
-@media (prefers-reduced-motion: reduce) {
-  .gw {
-    height: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .gw-track {
-    animation-name: none; /* keeps the house curve on the switched-off animation */
-  }
-  .gw-dup {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
