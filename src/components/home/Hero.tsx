@@ -3,8 +3,9 @@
  * The opening: "Rooted in history, / elevated in style." (HeroLine), blurring into focus,
  * centred over the Khoe-Khoen elder artwork, which fills the wall behind it as a live
  * dot-matrix at 10% (HeroDots): the history the line speaks of, there but quiet. The
- * action and the tagline sit centred at the foot. On scroll the artwork moves at half the
+ * action and the tagline sit just under the line. On scroll the artwork moves at half the
  * page's speed (parallax); nothing fades.
+ * The line, the action and the tagline form one group centred on the screen (2026-12-11).
  */
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
@@ -58,23 +59,26 @@ export function Hero() {
         </div>
       </div>
 
-      <h1 className="shell relative z-10 flex h-full flex-col justify-center pb-[var(--nav-h)] pt-[var(--nav-h)] text-center">
-        <span className="sr-only">{site.headline}</span>
-        <span className="t-display hero-line block">
-          <HeroLine className="mx-auto" />
-        </span>
-      </h1>
-
-      <div data-foot className="shell absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-[var(--stack-2)] pb-20 text-center md:pb-10">
-        <Link href="#collection" data-h className="btn">
-          Explore the collection
-          <span className="arrow" aria-hidden="true">
-            ↓
+      {/* One centred group in the middle of the screen: the line, then the action and the
+          tagline under it (Clint, 2026-12-11: "move the main text up to the middle"). */}
+      <div className="shell relative z-10 flex h-full flex-col items-center justify-center py-[var(--nav-h)] text-center">
+        <h1>
+          <span className="sr-only">{site.headline}</span>
+          <span className="t-display hero-line block">
+            <HeroLine className="mx-auto" />
           </span>
-        </Link>
-        <p data-h className="t-body max-w-[19rem] text-balance text-muted md:max-w-[28rem]">
-          {site.tagline} Khoi-San heritage, drawn by hand and printed on cotton.
-        </p>
+        </h1>
+        <div data-foot className="mt-[var(--stack-3)] flex flex-col items-center gap-[var(--stack-2)]">
+          <Link href="#collection" data-h className="btn">
+            Explore the collection
+            <span className="arrow" aria-hidden="true">
+              ↓
+            </span>
+          </Link>
+          <p data-h className="t-body max-w-[19rem] text-balance text-muted md:max-w-[28rem]">
+            {site.tagline} Khoi-San heritage, drawn by hand and printed on cotton.
+          </p>
+        </div>
       </div>
     </section>
   );

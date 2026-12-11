@@ -101,7 +101,7 @@ export const products: Product[] = [
     name: "Khoe-Khoen",
     category: "tees",
     price: 380,
-    colour: "Olive",
+    colour: "Olive Green",
     field: "#f3f2ef",
     ink: "dark",
     line: "“The people”, in letters cut by hand.",

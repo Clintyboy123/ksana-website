@@ -14,7 +14,7 @@ import { gsap, prefersReducedMotion, setupGsap } from "@/lib/gsap";
 const panels = [
   { src: "/photos/hunter-02", name: "Hunter Gatherer", note: "Black, white print", href: "/shop/hunter-gatherer/", alt: "Woman in the Hunter Gatherer tee reaching toward the camera", pos: "50% 30%" },
   { src: "/photos/culture-01", name: "Khoi Culture", note: "White, colour print", href: "/shop/khoi-culture/", alt: "Man in the Khoi Culture tee, hands folded", pos: "50% 30%" },
-  { src: "/photos/people-02", name: "Khoe-Khoen", note: "Olive, white print", href: "/shop/khoe-khoen/", alt: "Woman in the olive Khoe-Khoen tee, seated on a stool", pos: "50% 32%" },
+  { src: "/photos/people-02", name: "Khoe-Khoen", note: "Olive Green, white print", href: "/shop/khoe-khoen/", alt: "Woman in the olive green Khoe-Khoen tee, seated on a stool", pos: "50% 32%" },
   { src: "/photos/dusk-01", name: "Family at Dusk", note: "White, colour print", href: "/shop/family-at-dusk/", alt: "Man in the Family at Dusk tee, looking down", pos: "50% 30%" },
   { src: "/photos/duo-05", name: "Worn together", note: "Khoi Culture and Family at Dusk", href: "/shop/", alt: "Two people in the Khoi Culture and Family at Dusk tees", pos: "50% 28%" },
 ];

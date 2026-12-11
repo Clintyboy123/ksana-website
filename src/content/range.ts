@@ -6,8 +6,10 @@
  * Prices by garment, VAT inclusive (Clint, 2026-12-10): T-shirts R380, hoodies R680,
  * sweaters R600.
  *
+ * Colours: only White, Black, Grey, Olive Green, Stone and Mist (Clint, 2026-12-11); the
+ * 2027 palette's Charcoal Olive, Slate and Clay are gone.
  * TO CONFIRM before launch: the names of the three new pieces (hoodie, sweater, elder tee)
- * and the names of the six palette colours. Pieces linked to the shop (`shop`) sell only in
+ * and the Grey hex. Pieces linked to the shop (`shop`) sell only in
  * the colour marked `inShop`; every other colour is a 2027 preview, offered as an enquiry.
  */
 import assets from "./range-assets.json";
@@ -31,15 +33,15 @@ export type Piece = {
   swatches: Swatch[];
 };
 
+/** The garment colours: only these six (Clint, 2026-12-11). Grey is not in the 2027 hex
+ *  palette; #5e5e5b is a neutral charcoal grey, TO CONFIRM. */
 const C = {
   white: { name: "White", hex: "#f4f2ee" },
   black: { name: "Black", hex: "#262523" },
-  charcoal: { name: "Charcoal Olive", hex: "#46483e" },
-  slate: { name: "Slate", hex: "#353c4a" },
-  olive: { name: "Olive", hex: "#a8a676" },
-  mist: { name: "Mist", hex: "#c1cacc" },
+  grey: { name: "Grey", hex: "#5e5e5b" },
+  olive: { name: "Olive Green", hex: "#a8a676" },
   stone: { name: "Stone", hex: "#d2c6be" },
-  clay: { name: "Clay", hex: "#bba59b" },
+  mist: { name: "Mist", hex: "#c1cacc" },
 } satisfies Record<string, Swatch>;
 
 export const range: Piece[] = [
@@ -50,7 +52,7 @@ export const range: Piece[] = [
     garment: "hoodie",
     art: "hoodie-1",
     line: "“The people”, in letters cut by hand, with the archer beside them.",
-    swatches: [C.charcoal, C.slate, C.olive, C.mist, C.stone],
+    swatches: [C.grey, C.black, C.olive, C.mist, C.stone],
   },
   {
     id: "family-at-dusk",
@@ -60,7 +62,7 @@ export const range: Piece[] = [
     art: "tee-1",
     line: "A family walks the ridge as the sky turns.",
     shop: "family-at-dusk",
-    swatches: [{ ...C.white, inShop: true }, C.mist, C.stone, C.clay],
+    swatches: [{ ...C.white, inShop: true }, C.mist, C.stone, C.olive],
   },
   {
     id: "k-sana-sweater",
@@ -69,7 +71,7 @@ export const range: Piece[] = [
     garment: "sweater",
     art: "sweater-1",
     line: "The K-SANA signature, written across the chest.",
-    swatches: [C.mist, C.charcoal, C.slate, C.olive, C.stone, C.clay],
+    swatches: [C.mist, C.grey, C.black, C.olive, C.stone, C.white],
   },
   {
     id: "hunter-gatherer",
@@ -79,7 +81,7 @@ export const range: Piece[] = [
     art: "tee-4",
     line: "Brush lettering, a drawn bow, and the year 1652.",
     shop: "hunter-gatherer",
-    swatches: [{ ...C.black, inShop: true }, C.charcoal, C.slate, C.mist, C.stone],
+    swatches: [{ ...C.black, inShop: true }, C.grey, C.olive, C.mist, C.stone],
   },
   {
     id: "khoi-culture",
@@ -89,7 +91,7 @@ export const range: Piece[] = [
     art: "tee-2",
     line: "Three walkers, three standing stones of colour.",
     shop: "khoi-culture",
-    swatches: [{ ...C.white, inShop: true }, C.mist, C.stone, C.clay],
+    swatches: [{ ...C.white, inShop: true }, C.mist, C.stone, C.olive],
   },
   {
     id: "khoe-khoen-elder-tee",
@@ -98,7 +100,7 @@ export const range: Piece[] = [
     garment: "tee",
     art: "tee-3",
     line: "An elder of the Khoe-Khoen, drawn by hand, over the words “the people”.",
-    swatches: [C.stone, C.white, C.mist, C.clay],
+    swatches: [C.stone, C.white, C.mist, C.olive],
   },
 ];
 
