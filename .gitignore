@@ -57,3 +57,9 @@ next-env.d.ts
 # local tooling output
 /.site-check/
 /tools/blender/.cache/
+
+# Third-party licensed raw files: kept locally and on Zet, never in the public repo (2026-12-11)
+/assets/hero/stock/*.jpg
+/assets/hero/cutout-magnific/
+/assets/photos/san-*.jpg
+/assets/logo/Bolognaise.ttf
