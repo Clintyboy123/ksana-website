@@ -14,17 +14,19 @@ export default function Shop() {
       {/* Try the Look removed 2026-12-10 (Clint); archived in ksana-website-archive. */}
       <section className="pb-[var(--section)] pt-[calc(var(--nav-h)+var(--block))]">
         <div className="shell grid-12 items-end gap-y-[var(--stack-2)] pb-[var(--block)]">
+          {/* Still, no write-on (Clint, 2026-12-11): `hold` keeps the dry-brush texture at rest. */}
           <Split
             as="h1"
             mode="write"
+            hold
             className="t-display col-span-12 text-center md:col-span-8 md:text-left"
             text="The collection"
           />
           <p
             className="col-span-12 mx-auto max-w-[24rem] text-center md:col-span-4 md:mx-0 md:pb-4 md:text-left"
-            data-reveal
           >
-            <span data-r className="block">
+            {/* Still too (Clint, 2026-12-11): no rise-in on the page's text. */}
+            <span className="block">
               Wearable art, printed on cotton. Sizes XS to XXL, prices in rand,
               delivered anywhere in South Africa.
             </span>
